@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSales - Product Detail</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="container">
+        <div class="logo-container">
+            <img src="images/logo.png" alt="AgriSales Logo" class="logo">
+            <h1>AgriSales</h1>
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search seeds, pesticides...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="products.html"><i class="fas fa-seedling"></i> Products</a></li>
+                <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count">0</span></a></li>
+                <li><a href="#"><i class="fas fa-user"></i> Account</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="product-detail">
+            <div class="product-images">
+                <div class="main-image">
+                    <img src="images/wheat-seeds.jpg" alt="Premium Wheat Seeds" id="main-product-image">
+                </div>
+                <div class="thumbnail-images">
+                    <img src="images/wheat-seeds.jpg" alt="Thumbnail 1" class="thumbnail active">
+                    <img src="images/wheat-seeds-2.jpg" alt="Thumbnail 2" class="thumbnail">
+                    <img src="images/wheat-seeds-3.jpg" alt="Thumbnail 3" class="thumbnail">
+                    <img src="images/wheat-seeds-4.jpg" alt="Thumbnail 4" class="thumbnail">
+                </div>
+            </div>
+
+            <div class="product-info">
+                <h1>Premium Wheat Seeds - High Yield Variety</h1>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>4.5 (128 reviews)</span>
+                </div>
+                <div class="price">
+                    <span class="current-price">$12.99/kg</span>
+                    <span class="original-price">$15.99/kg</span>
+                    <span class="discount">19% off</span>
+                </div>
+                <div class="availability">
+                    <i class="fas fa-check-circle"></i> In stock (250 kg available)
+                </div>
+                <div class="delivery-info">
+                    <p><i class="fas fa-truck"></i> Free delivery on orders over $50</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Delivery in 2-4 business days</p>
+                </div>
+
+                <div class="product-options">
+                    <div class="option">
+                        <label for="quantity">Quantity (kg):</label>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn minus"><i class="fas fa-minus"></i></button>
+                            <input type="number" id="quantity" value="1" min="1" max="250">
+                            <button class="quantity-btn plus"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="option">
+                        <label>Pack Size:</label>
+                        <div class="size-options">
+                            <button class="size-option active">1 kg</button>
+                            <button class="size-option">5 kg</button>
+                            <button class="size-option">10 kg</button>
+                            <button class="size-option">25 kg</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-actions">
+                    <button class="btn add-to-cart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                    <button class="btn buy-now">Buy Now</button>
+                    <button class="btn wishlist"><i class="far fa-heart"></i> Wishlist</button>
+                </div>
+
+                <div class="product-details">
+                    <h3>Product Details</h3>
+                    <ul>
+                        <li><strong>Brand:</strong> AgriGold</li>
+                        <li><strong>Seed Type:</strong> Wheat</li>
+                        <li><strong>Variety:</strong> HD-2967</li>
+                        <li><strong>Germination Rate:</strong> 90%+</li>
+                        <li><strong>Suitable For:</strong> Winter season, irrigated conditions</li>
+                        <li><strong>Yield Potential:</strong> 6-7 tons per hectare</li>
+                        <li><strong>Best Planting Time:</strong> November to December</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="product-tabs">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="description">Description</button>
+                <button class="tab-btn" data-tab="specifications">Specifications</button>
+                <button class="tab-btn" data-tab="reviews">Reviews</button>
+                <button class="tab-btn" data-tab="faq">FAQ</button>
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane active" id="description">
+                    <h3>Product Description</h3>
+                    <p>Premium quality wheat seeds with high yield potential. This variety (HD-2967) is resistant to common wheat diseases and performs well in irrigated conditions. The seeds have excellent germination rates (90%+) and produce strong, healthy plants.</p>
+                    <p>Key benefits:</p>
+                    <ul>
+                        <li>High yield potential (6-7 tons per hectare)</li>
+                        <li>Resistant to yellow rust and leaf blight</li>
+                        <li>Excellent grain quality with high protein content</li>
+                        <li>Suitable for mechanical harvesting</li>
+                        <li>Adapted to various soil types</li>
+                    </ul>
+                </div>
+                <div class="tab-pane" id="specifications">
+                    <h3>Technical Specifications</h3>
+                    <table>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>Scientific Name</td>
+                            <td>Triticum aestivum</td>
+                        </tr>
+                        <tr>
+                            <td>Maturity Duration</td>
+                            <td>140-150 days</td>
+                        </tr>
+                        <tr>
+                            <td>Plant Height</td>
+                            <td>85-95 cm</td>
+                        </tr>
+                        <tr>
+                            <td>Grain Type</td>
+                            <td>Medium bold, amber color</td>
+                        </tr>
+                        <tr>
+                            <td>Protein Content</td>
+                            <td>12-13%</td>
+                        </tr>
+                        <tr>
+                            <td>Disease Resistance</td>
+                            <td>Yellow rust, leaf blight, powdery mildew</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="tab-pane" id="reviews">
+                    <h3>Customer Reviews</h3>
+                    <div class="review">
+                        <div class="review-header">
+                            <div class="reviewer">Rajesh Kumar</div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="review-date">March 15, 2023</div>
+                        </div>
+                        <div class="review-content">
+                            <p>Excellent quality seeds. Got 95% germination and the plants are very healthy. Yield was 6.8 tons per hectare which is better than my previous variety.</p>
+                        </div>
+                    </div>
+                    <div class="review">
+                        <div class="review-header">
+                            <div class="reviewer">Priya Sharma</div>
+                            <div class="review-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <div class="review-date">February 28, 2023</div>
+                        </div>
+                        <div class="review-content">
+                            <p>Good seeds overall, but delivery was delayed by 2 days. The plants are growing well and showing good resistance to diseases.</p>
+                        </div>
+                    </div>
+                    <button class="btn write-review">Write a Review</button>
+                </div>
+                <div class="tab-pane" id="faq">
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="faq-item">
+                        <div class="faq-question">What is the best time to plant these seeds?</div>
+                        <div class="faq-answer">
+                            <p>For optimal results, plant these wheat seeds between November and December in most regions. Adjust slightly based on your local climate conditions.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">What is the recommended spacing for planting?</div>
+                        <div class="faq-answer">
+                            <p>Recommended row spacing is 20-22 cm with seed rate of 100-125 kg per hectare. For broadcasting method, use 125-150 kg per hectare.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Do you provide any planting guidelines?</div>
+                        <div class="faq-answer">
+                            <p>Yes, detailed planting guidelines are included with each purchase. You can also download them from our website or contact our agricultural experts for personalized advice.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="related-products">
+            <h2>You May Also Like</h2>
+            <div class="product-grid" id="related-products">
+                <!-- Related products loaded via JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                <p><i class="fas fa-envelope"></i> support@agrisales.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Farm Street, Agriculture City</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 AgriSales. All rights reserved.</p>
+        </div>
+        <!-- Same footer as index.html -->
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+

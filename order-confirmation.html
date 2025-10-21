@@ -1,0 +1,222 @@
+// Global Variables
+const API_BASE_URL = 'http://localhost:5000/api';
+
+// DOM Elements
+const cartCountElements = document.querySelectorAll('.cart-count');
+const orderNumberElement = document.getElementById('order-number');
+const deliveryInfoElement = document.getElementById('delivery-info');
+const paymentInfoElement = document.getElementById('payment-info');
+const orderItemsElement = document.getElementById('order-items');
+const subtotalElement = document.getElementById('subtotal');
+const shippingElement = document.getElementById('shipping');
+const taxElement = document.getElementById('tax');
+const totalElement = document.getElementById('total');
+const printBtn = document.querySelector('.btn-outline');
+
+// Initialize the order confirmation page
+document.addEventListener('DOMContentLoaded', async function() {
+    try {
+        // Get order ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('id');
+        
+        if (!orderId) {
+            window.location.href = 'index.html';
+            return;
+        }
+
+        // Load order details
+        const order = await fetchOrderDetails(orderId);
+        
+        if (!order) {
+            throw new Error('Order not found');
+        }
+
+        // Display order information
+        displayOrderDetails(order);
+        
+        // Update cart count (should be empty after order)
+        updateCartCount();
+
+    } catch (error) {
+        console.error('Error loading order:', error);
+        showToast('Failed to load order details', 'error');
+        setTimeout(() => window.location.href = 'index.html', 3000);
+    }
+});
+
+// Fetch order details from backend
+async function fetchOrderDetails(orderId) {
+    try {
+        const response = await fetch(`${API_BASE_URL}/orders/${orderId}`);
+        if (!response.ok) throw new Error('Failed to fetch order');
+        return await response.json();
+    } catch (error) {
+        console.error('Order fetch error:', error);
+        return null;
+    }
+}
+
+// Display order details on the page
+function displayOrderDetails(order) {
+    // Order number
+    orderNumberElement.textContent = order.orderNumber || order._id;
+
+    // Delivery Information
+    deliveryInfoElement.innerHTML = `
+        <div class="detail-row">
+            <span>Name:</span>
+            <span>${order.customer.name}</span>
+        </div>
+        <div class="detail-row">
+            <span>Email:</span>
+            <span>${order.customer.email}</span>
+        </div>
+        <div class="detail-row">
+            <span>Phone:</span>
+            <span>${order.customer.phone}</span>
+        </div>
+        <div class="detail-row">
+            <span>Address:</span>
+            <span>${order.customer.address}, ${order.customer.city}, ${order.customer.state} ${order.customer.zip}</span>
+        </div>
+        <div class="detail-row">
+            <span>Delivery Date:</span>
+            <span>${formatDeliveryDate(order.createdAt)}</span>
+        </div>
+    `;
+
+    // Payment Information
+    paymentInfoElement.innerHTML = `
+        <div class="detail-row">
+            <span>Method:</span>
+            <span>${formatPaymentMethod(order.paymentMethod)}</span>
+        </div>
+        <div class="detail-row">
+            <span>Status:</span>
+            <span class="status-${order.status || 'processing'}">${formatOrderStatus(order.status)}</span>
+        </div>
+        <div class="detail-row">
+            <span>Order Date:</span>
+            <span>${formatOrderDate(order.createdAt)}</span>
+        </div>
+    `;
+
+    // Order Items
+    orderItemsElement.innerHTML = order.items.map(item => `
+        <div class="order-item">
+            <img src="images/${item.image}" alt="${item.name}" class="order-item-img" onerror="this.src='images/product-placeholder.jpg'">
+            <div class="order-item-details">
+                <div class="order-item-name">${item.name}</div>
+                <div>${item.quantity} × $${item.price.toFixed(2)}</div>
+            </div>
+            <div class="order-item-price">$${(item.price * item.quantity).toFixed(2)}</div>
+        </div>
+    `).join('');
+
+    // Order Totals
+    const subtotal = order.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const shipping = order.shipping || (subtotal > 50 ? 0 : 5.99);
+    const tax = order.tax || subtotal * 0.08;
+    const total = order.totalAmount || subtotal + shipping + tax;
+
+    subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+    shippingElement.textContent = shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`;
+    taxElement.textContent = `$${tax.toFixed(2)}`;
+    totalElement.textContent = `$${total.toFixed(2)}`;
+
+    // Print button functionality
+    printBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.print();
+    });
+}
+
+// Format payment method for display
+function formatPaymentMethod(method) {
+    switch(method) {
+        case 'cod': return 'Cash on Delivery';
+        case 'credit-card': return 'Credit Card';
+        case 'paypal': return 'PayPal';
+        case 'bank-transfer': return 'Bank Transfer';
+        default: return method.charAt(0).toUpperCase() + method.slice(1);
+    }
+}
+
+// Format order status for display
+function formatOrderStatus(status) {
+    if (!status) return 'Processing';
+    return status.charAt(0).toUpperCase() + status.slice(1);
+}
+
+// Format order date
+function formatOrderDate(dateString) {
+    if (!dateString) return 'Today';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+}
+
+// Format delivery date (2-4 business days from order date)
+function formatDeliveryDate(dateString) {
+    if (!dateString) return 'Within 2-4 business days';
+    
+    const date = new Date(dateString);
+    date.setDate(date.getDate() + 3); // Add 3 days as an average
+    
+    // Skip weekends
+    if (date.getDay() === 6) date.setDate(date.getDate() + 2);
+    if (date.getDay() === 0) date.setDate(date.getDate() + 1);
+    
+    return date.toLocaleDateString('en-US', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+}
+
+// Update cart count in header
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const count = cart.reduce((total, item) => total + item.quantity, 0);
+    cartCountElements.forEach(el => {
+        el.textContent = count;
+    });
+}
+
+// Show toast notification
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `
+        <i class="fas fa-${type === 'success' ? 'check' : 
+                          type === 'error' ? 'times' : 
+                          type === 'warning' ? 'exclamation' : 'info'}-circle"></i>
+        <span>${message}</span>
+    `;
+    
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.classList.add('show');
+    }, 10);
+    
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+            document.body.removeChild(toast);
+        }, 300);
+    }, 3000);
+}
+
+// Error handling for images
+document.addEventListener('error', function(e) {
+    if (e.target.tagName === 'IMG') {
+        e.target.src = 'images/product-placeholder.jpg';
+    }
+}, true);

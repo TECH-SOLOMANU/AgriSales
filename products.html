@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSales - Products</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Additional styles for products page */
+        .product-filters {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .filter-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .products {
+            margin: 2rem 0;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .product-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-info h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .rating {
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+        
+        .price {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+            margin-left: 0.5rem;
+        }
+        
+        .discount {
+            color: #28a745;
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+        }
+        
+        .stock {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .loading-spinner {
+            text-align: center;
+            padding: 2rem;
+            grid-column: 1 / -1;
+        }
+        
+        .loading-spinner i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .no-products {
+            text-align: center;
+            padding: 2rem;
+            grid-column: 1 / -1;
+            color: #6c757d;
+        }
+        
+        @media (max-width: 768px) {
+            .filter-options {
+                flex-direction: column;
+            }
+            
+            .filter-group {
+                width: 100%;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="container">
+        <div class="logo-container">
+            <img src="images/logo.png" alt="AgriSales Logo" class="logo">
+            <h1>AgriSales</h1>
+        </div>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search seeds, pesticides...">
+            <button id="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="products.html" class="active"><i class="fas fa-seedling"></i> Products</a></li>
+                <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count">0</span></a></li>
+                <li><a href="#"><i class="fas fa-user"></i> Account</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="product-filters">
+            <h2>Agricultural Products</h2>
+            <div class="filter-options">
+                <div class="filter-group">
+                    <label for="category">Category:</label>
+                    <select id="category">
+                        <option value="all">All Categories</option>
+                        <option value="seeds">Seeds</option>
+                        <option value="pesticides">Pesticides</option>
+                        <option value="fertilizers">Fertilizers</option>
+                        <option value="tools">Farming Tools</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="crop-type">Crop Type:</label>
+                    <select id="crop-type">
+                        <option value="all">All Crops</option>
+                        <option value="wheat">Wheat</option>
+                        <option value="rice">Rice</option>
+                        <option value="corn">Corn</option>
+                        <option value="vegetables">Vegetables</option>
+                        <option value="fruits">Fruits</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sort">Sort By:</label>
+                    <select id="sort">
+                        <option value="popular">Most Popular</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Customer Rating</option>
+                    </select>
+                </div>
+                <button class="btn filter-btn" id="filter-btn">Apply Filters</button>
+            </div>
+        </section>
+
+        <section class="products">
+            <div class="product-grid" id="product-grid">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading products...</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="pagination">
+            <button class="btn pagination-btn" id="prev-btn"><i class="fas fa-chevron-left"></i> Previous</button>
+            <span id="page-info">Page 1 of 1</span>
+            <button class="btn pagination-btn" id="next-btn">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-phone"></i> +1 234 567 890</p>
+                <p><i class="fas fa-envelope"></i> support@agrisales.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Farm Street, Agriculture City</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 AgriSales. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global Variables
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let products = [];
+        let filteredProducts = [];
+        let currentPage = 1;
+        const productsPerPage = 8;
+        const API_BASE_URL = 'http://localhost:5000/api';
+
+        // DOM Elements
+        const cartCountElements = document.querySelectorAll('.cart-count');
+        const productGrid = document.getElementById('product-grid');
+        const categoryFilter = document.getElementById('category');
+        const cropTypeFilter = document.getElementById('crop-type');
+        const sortFilter = document.getElementById('sort');
+        const filterBtn = document.getElementById('filter-btn');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const pageInfo = document.getElementById('page-info');
+
+        // Initialize the products page
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                await loadProductsFromBackend();
+                updateCartCount();
+                applyFilters();
+                
+                // Event listeners
+                filterBtn.addEventListener('click', applyFilters);
+                searchBtn.addEventListener('click', applySearch);
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') applySearch();
+                });
+                
+                prevBtn.addEventListener('click', goToPreviousPage);
+                nextBtn.addEventListener('click', goToNextPage);
+                
+            } catch (error) {
+                console.error('Initialization error:', error);
+                showToast('Failed to load products', 'error');
+            }
+        });
+
+        // Load products from backend
+        async function loadProductsFromBackend() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/products`);
+                if (!response.ok) throw new Error('Failed to fetch products');
+                
+                const apiProducts = await response.json();
+                
+                // Transform API data to match frontend needs
+                products = apiProducts.map(product => ({
+                    _id: product._id,
+                    name: product.name,
+                    category: product.category,
+                    price: product.price,
+                    description: product.description,
+                    image: product.image || 'default-product.jpg',
+                    stock: product.stock,
+                    // Frontend-specific properties
+                    originalPrice: calculateOriginalPrice(product.price),
+                    rating: generateRandomRating(),
+                    reviews: generateRandomReviewCount(),
+                    cropType: getCropType(product.name)
+                }));
+                
+            } catch (error) {
+                console.error('Failed to load products:', error);
+                products = getSampleProducts();
+                showToast('Using sample data - backend unavailable', 'warning');
+            }
+        }
+
+        // Calculate original price for showing discount
+        function calculateOriginalPrice(price) {
+            // Add 10-30% to create a "discount"
+            const multiplier = 1 + (Math.random() * 0.2 + 0.1);
+            return parseFloat((price * multiplier).toFixed(2));
+        }
+
+        // Generate random rating (3.5-5)
+        function generateRandomRating() {
+            return (Math.random() * 1.5 + 3.5).toFixed(1);
+        }
+
+        // Generate random review count (10-200)
+        function generateRandomReviewCount() {
+            return Math.floor(Math.random() * 190) + 10;
+        }
+
+        // Determine crop type from product name
+        function getCropType(productName) {
+            const name = productName.toLowerCase();
+            if (name.includes('wheat')) return 'wheat';
+            if (name.includes('rice')) return 'rice';
+            if (name.includes('corn')) return 'corn';
+            if (name.includes('vegetable') || name.includes('tomato') || name.includes('potato')) return 'vegetables';
+            if (name.includes('fruit') || name.includes('apple') || name.includes('orange')) return 'fruits';
+            return 'all';
+        }
+
+        // Apply filters and display products
+        function applyFilters() {
+            const category = categoryFilter.value;
+            const cropType = cropTypeFilter.value;
+            const sort = sortFilter.value;
+            
+            // Reset to first page when filters change
+            currentPage = 1;
+            
+            // Apply filters
+            filteredProducts = [...products];
+            
+            if (category !== 'all') {
+                filteredProducts = filteredProducts.filter(p => p.category === category);
+            }
+            
+            if (cropType !== 'all') {
+                filteredProducts = filteredProducts.filter(p => p.cropType === cropType || p.cropType === 'all');
+            }
+            
+            // Apply sorting
+            switch (sort) {
+                case 'price-low':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    filteredProducts.sort((a, b) => b.rating - a.rating);
+                    break;
+                default: // 'popular'
+                    filteredProducts.sort((a, b) => b.reviews - a.reviews);
+            }
+            
+            displayProducts();
+        }
+
+        // Apply search filter
+        function applySearch() {
+            const searchQuery = searchInput.value.trim();
+            currentPage = 1;
+            
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                filteredProducts = filteredProducts.filter(p => 
+                    p.name.toLowerCase().includes(query) || 
+                    p.description.toLowerCase().includes(query)
+                );
+            } else {
+                // If search is empty, reset to all filtered products
+                applyFilters();
+                return;
+            }
+            
+            displayProducts();
+        }
+
+        // Display products based on current filters and pagination
+        function displayProducts() {
+            productGrid.innerHTML = '';
+            
+            // Update pagination info
+            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+            pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+            
+            // Disable/enable pagination buttons
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+            
+            // Get products for current page
+            const startIndex = (currentPage - 1) * productsPerPage;
+            const paginatedProducts = filteredProducts.slice(startIndex, startIndex + productsPerPage);
+            
+            if (paginatedProducts.length === 0) {
+                productGrid.innerHTML = '<p class="no-products">No products found matching your criteria.</p>';
+                return;
+            }
+            
+            // Display products
+            paginatedProducts.forEach(product => {
+                productGrid.appendChild(createProductCard(product));
+            });
+        }
+
+        // Create product card HTML
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img src="images/${product.image}" alt="${product.name}" onerror="this.src='images/product-placeholder.jpg'">
+                <div class="product-info">
+                    <h3>${product.name}</h3>
+                    <div class="rating">
+                        ${generateStarRating(product.rating)} (${product.reviews})
+                    </div>
+                    <div class="price">
+                        $${product.price.toFixed(2)}
+                        ${product.originalPrice ? `<span class="original-price">$${product.originalPrice.toFixed(2)}</span>` : ''}
+                        ${product.originalPrice ? `<span class="discount">${Math.round((1 - product.price / product.originalPrice) * 100)}% off</span>` : ''}
+                    </div>
+                    <div class="stock">${product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}</div>
+                    <button class="btn add-to-cart" data-id="${product._id}" ${product.stock <= 0 ? 'disabled' : ''}>
+                        ${product.stock > 0 ? 'Add to Cart' : 'Out of Stock'}
+                    </button>
+                </div>
+            `;
+            
+            card.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('add-to-cart')) {
+                    window.location.href = `product-detail.html?id=${product._id}`;
+                }
+            });
+            
+            const addToCartBtn = card.querySelector('.add-to-cart');
+            addToCartBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                addToCart(product._id);
+            });
+            
+            return card;
+        }
+
+        // Generate star rating HTML
+        function generateStarRating(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 1; i <= 5; i++) {
+                if (i <= fullStars) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else if (i === fullStars + 1 && hasHalfStar) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            
+            return stars;
+        }
+
+        // Pagination functions
+        function goToPreviousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                displayProducts();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function goToNextPage() {
+            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+            
+            if (currentPage < totalPages) {
+                currentPage++;
+                displayProducts();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Add to cart function
+        function addToCart(productId) {
+            const product = products.find(p => p._id === productId);
+            if (!product || product.stock <= 0) return;
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                if (existingItem.quantity >= product.stock) {
+                    showToast(`Only ${product.stock} available in stock`, 'warning');
+                    return;
+                }
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showToast(`${product.name} added to cart`, 'success');
+        }
+
+        // Update cart in localStorage and UI
+        function updateCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        // Update cart count in header
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCountElements.forEach(el => {
+                el.textContent = count;
+            });
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check' : 
+                                  type === 'error' ? 'times' : 
+                                  type === 'warning' ? 'exclamation' : 'info'}-circle"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 10);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        // Sample products for fallback
+        function getSampleProducts() {
+            return [
+                {
+                    _id: '1',
+                    name: 'Premium Wheat Seeds',
+                    category: 'seeds',
+                    price: 12.99,
+                    originalPrice: 15.99,
+                    image: 'wheat-seeds.jpg',
+                    rating: 4.5,
+                    reviews: 128,
+                    description: 'High yield wheat seeds resistant to common diseases',
+                    cropType: 'wheat',
+                    stock: 100
+                },
+                {
+                    _id: '2',
+                    name: 'Organic Vegetable Pesticide',
+                    category: 'pesticides',
+                    price: 24.99,
+                    originalPrice: 29.99,
+                    image: 'organic-pesticide.jpg',
+                    rating: 4.2,
+                    reviews: 86,
+                    description: 'Eco-friendly pesticide for vegetable crops',
+                    cropType: 'vegetables',
+                    stock: 45
+                },
+                {
+                    _id: '3',
+                    name: 'NPK Fertilizer 20-20-20',
+                    category: 'fertilizers',
+                    price: 18.50,
+                    originalPrice: 22.00,
+                    image: 'npk-fertilizer.jpg',
+                    rating: 4.7,
+                    reviews: 210,
+                    description: 'Balanced fertilizer for all crop types',
+                    cropType: 'all',
+                    stock: 75
+                },
+                {
+                    _id: '4',
+                    name: 'Stainless Steel Pruning Shears',
+                    category: 'tools',
+                    price: 15.99,
+                    originalPrice: 19.99,
+                    image: 'pruning-shears.jpg',
+                    rating: 4.3,
+                    reviews: 152,
+                    description: 'Professional grade pruning shears for all gardening needs',
+                    cropType: 'all',
+                    stock: 30
+                },
+                {
+                    _id: '5',
+                    name: 'Hybrid Rice Seeds',
+                    category: 'seeds',
+                    price: 14.75,
+                    originalPrice: 17.50,
+                    image: 'rice-seeds.jpg',
+                    rating: 4.6,
+                    reviews: 95,
+                    description: 'High yielding hybrid rice seeds with disease resistance',
+                    cropType: 'rice',
+                    stock: 60
+                },
+                {
+                    _id: '6',
+                    name: 'Corn Fungicide',
+                    category: 'pesticides',
+                    price: 22.50,
+                    originalPrice: 26.99,
+                    image: 'corn-fungicide.jpg',
+                    rating: 4.0,
+                    reviews: 78,
+                    description: 'Effective fungicide for corn crops',
+                    cropType: 'corn',
+                    stock: 40
+                },
+                {
+                    _id: '7',
+                    name: 'Fruit Tree Fertilizer',
+                    category: 'fertilizers',
+                    price: 21.99,
+                    originalPrice: 24.99,
+                    image: 'fruit-fertilizer.jpg',
+                    rating: 4.4,
+                    reviews: 112,
+                    description: 'Specialized fertilizer for fruit-bearing trees',
+                    cropType: 'fruits',
+                    stock: 25
+                },
+                {
+                    _id: '8',
+                    name: 'Garden Hoe',
+                    category: 'tools',
+                    price: 12.25,
+                    originalPrice: 14.99,
+                    image: 'garden-hoe.jpg',
+                    rating: 4.1,
+                    reviews: 64,
+                    description: 'Durable garden hoe for soil cultivation',
+                    cropType: 'all',
+                    stock: 50
+                }
+            ];
+        }
+
+        // Error handling for images
+        document.addEventListener('error', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.target.src = 'images/product-placeholder.jpg';
+            }
+        }, true);
+    </script>
+</body>
+</html>
